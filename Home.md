@@ -39,9 +39,19 @@ To create your first object, call ```PUT /<user_guid>/<filename>```.  A simple c
 $ curl -X PUT -d "My first file!" "http://localhost:8080/default/firstfile.txt?x-api-key=default"
 ```
 
-The response is simply a text URL.
+The response is simply a text URL with a 200/OK.
 ```
 http://localhost:8080/default/firstfile.txt
+```
+
+Then retrieve it:
+```
+$ curl "http://localhost:8080/default/firstfile.txt?x-api-key=default"
+```
+
+The result is a 200/OK with your data:
+```
+My first file!
 ```
 
 ## Deleting Your First Object
