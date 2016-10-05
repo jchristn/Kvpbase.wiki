@@ -1,5 +1,3 @@
-# Kvpbase Storage Server Documentation
-
 Welcome to the Kvpbase Storage Server documentation.  Here you will find helpful information on using Kvpbase.  
 
 ## Initial Setup
