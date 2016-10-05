@@ -2,7 +2,7 @@ To enable object logging or specific permissions, create a file in the container
 
 ```
 {
-    "Notes": "test notes",
+    "Notes": "Test notes",
     "Logging": {
         "Enabled": 1,
         "CreateObject": 1,
