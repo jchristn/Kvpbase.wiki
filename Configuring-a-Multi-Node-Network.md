@@ -1,5 +1,3 @@
-# Configuring a Multi-Node Network
-
 Each node in a network should have a virtually identical Topology.json file with the exceptions being the toplevel ```CurrNodeId``` and the ```Neighbors``` list defined for each node.
 
 ## Two Node Network Example
