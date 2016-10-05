@@ -62,3 +62,7 @@ $ curl -X DELETE "http://localhost:8080/default/firstfile.txt?x-api-key=default"
 ```
 
 The response is simply a 200/OK.
+
+## API Documentation
+
+For information about many of the APIs in Kvpbase, please see http://kvpbase.com/docs.
