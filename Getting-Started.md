@@ -2,6 +2,8 @@ Welcome to the Kvpbase Storage Server documentation.  Here you will find helpful
 
 ## Initial Setup
 
+The binaries for Kvpbase can be created by compiling from source or using the pre-compiled binaries found in StorageServer\bin\release (I intentionally did not .gitignore these files).
+
 In Windows environments, run StorageServer.exe to create the requisite JSON configuration files.
 
 In Linux and Mac environments, first run the Mono AOT prior to running StorageServer.exe in Mono.  It is recommended that you use the ```--server``` flag for both the AOT and while running under Mono.
