@@ -1,5 +1,7 @@
 Below is a simple Kvpbase loadbalancer configuration for a two node kvpbase storage server deployment.  This is stored in the System.json file for the Kvpbase loadbalancer.  Kvpbase storage server has an API (```GET /loopback```) that will return 200/OK when the node is online.
 
+The Kvpbase loadbalancer can be found here: https://github.com/kvpbase/loadbalancer
+
 ```
 {
   "EnableConsole": 1,
