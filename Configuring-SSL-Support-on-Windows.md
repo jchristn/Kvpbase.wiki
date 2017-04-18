@@ -82,3 +82,7 @@ Modify the ```topology.config``` file for kvpbase to enable SSL and setup the co
   ]
 }
 ```
+
+## Verification
+
+Now, start Kvpbase.  In your browser, access the loopback API using ```https://host.domain.com:443/loopback```, replacing ```host.domain.com``` with your hostname.
