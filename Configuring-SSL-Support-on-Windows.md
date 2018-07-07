@@ -64,25 +64,42 @@ C:\Users\Administrator> netsh http add urlacl url=https://host.domain.com:443/ u
 
 ## Configure the Topology
 
-Modify the ```topology.config``` file for kvpbase to enable SSL and setup the correct port.
+Modify the ```Topology.json``` file to enable SSL and setup the correct port.  The HTTP server will rely on certificates as installed in the operating system.  The TCP server and client will rely on the specified .PFX certificate file as specified in ```PfxCertificateFile``` and ```PfxCertificatePass```.  The password can be null.
 
 ```
 {
-  curr_node_id: 1,
-  nodes: [
+  "NodeId": 1,
+  "Nodes": [
     {
-      node_id: 1,
-      name: "node1",
-      dns_hostname: "host.domain.com",
-      port: 443,
-      ssl: 1,
-      neighbors: [2]
-    },
-    { ... }
+      "NodeId": 1,
+      "Name": "localhost",
+      "Http": {
+        "DnsHostname": "localhost",
+        "Port": 8001,
+        "Ssl": true
+      },
+      "Tcp": {
+        "IpAddress": "127.0.0.1",
+        "Port": 10001,
+        "Ssl": true,
+        "PfxCertificateFile": "[filename]",
+        "PfxCertificatePass": "[password]"
+        "Timeout": {
+          "MinTimeoutSec": 10,
+          "MaxTimeoutSec": 30,
+          "ExpectedXferRateBytesPerSec": 10485760
+        }
+      } 
+    }, ...
+  ],
+  "Replicas": [
+    2,
+    3
   ]
 }
+
 ```
 
 ## Verification
 
-Now, start Kvpbase.  In your browser, access the loopback API using ```https://host.domain.com:443/loopback```, replacing ```host.domain.com``` with your hostname.
+Now, start Kvpbase.  In your browser, access the loopback API using ```https://[hostname]:[port]/```, and verify the topology using the ```topology``` command from the Kvpbase console.
