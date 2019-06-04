@@ -1,4 +1,4 @@
-Below is a simple HAProxy loadbalancer configuration for a two node kvpbase deployment:
+Below is a simple haproxy loadbalancer configuration for a two node kvpbase deployment:
 
 ```
 global
@@ -26,7 +26,7 @@ listen admin
     stats enable
 ```
 
-Once this file is created, HAProxy can be run using the following:
+Once this file is created, haproxy can be run using the following:
 
 ```
 ubuntu:~$ sudo haproxy -f haproxy.cfg
