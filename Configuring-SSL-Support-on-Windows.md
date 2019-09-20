@@ -62,44 +62,10 @@ Now add the binding.  It is generally best to use a specific hostname in the URL
 C:\Users\Administrator> netsh http add urlacl url=https://host.domain.com:443/ user=everyone listen=yes
 ```
 
-## Configure the Topology
+## Configure the Node
 
-Modify the ```Topology.json``` file to enable SSL and setup the correct port.  The HTTP server will rely on certificates as installed in the operating system.  The TCP server and client will rely on the specified .PFX certificate file as specified in ```PfxCertificateFile``` and ```PfxCertificatePass```.  The password can be null.
-
-```
-{
-  "NodeId": 1,
-  "Nodes": [
-    {
-      "NodeId": 1,
-      "Name": "localhost",
-      "Http": {
-        "DnsHostname": "localhost",
-        "Port": 8001,
-        "Ssl": true
-      },
-      "Tcp": {
-        "IpAddress": "127.0.0.1",
-        "Port": 10001,
-        "Ssl": true,
-        "PfxCertificateFile": "[filename]",
-        "PfxCertificatePass": "[password]"
-        "Timeout": {
-          "MinTimeoutSec": 10,
-          "MaxTimeoutSec": 30,
-          "ExpectedXferRateBytesPerSec": 10485760
-        }
-      } 
-    }, ...
-  ],
-  "Replicas": [
-    2,
-    3
-  ]
-}
-
-```
+Modify the ```System.json``` file to enable SSL using ```Server.Ssl``` and ensure the ```Server.Port``` value matches that of the binding.  The HTTP server will rely on certificates as installed in the operating system.  
 
 ## Verification
 
-Now, start Kvpbase.  In your browser, access the loopback API using ```https://[hostname]:[port]/```, and verify the topology using the ```topology``` command from the Kvpbase console.
+Now, start Kvpbase.  In your browser, access the home page using ```https://[hostname]:[port]/```.
