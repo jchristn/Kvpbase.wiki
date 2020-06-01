@@ -6,11 +6,19 @@ Once you have your .CER file, open the MMC and add the Certificate Manager snap-
 
 ## Gather the Certificate Thumbprint
 
-Once the certificate is installed and visible in Certificate Manager, double-click the certificate and go to the Details tab.  Scroll down to 'Thumbprint' and left-click it.  Copy the text from the detail window and paste it into Notepad.  Remove all of the spaces between the characters.  Because of some hidden characters that are copied, it is best to overwrite the first character of the thumbprint by backspacing over it to the beginning of the document and re-typing it.  If you don't do this, you will likely get errors in the ```netsh http add sslcert``` statement below.
+Once the certificate is installed and visible in Certificate Manager, double-click the certificate and go to the Details tab.  Scroll down to 'Thumbprint' and left-click it.  We will need this value, but the properties window often embeds special characters in it, hidden from view, that cause ```netsh``` commands to fail.
+
+As a result, I like to manually type in the first two characters and the last two characters of the thumbprint into Notepad, and then copy and paste the rest (after copying from the Thumbprint in the properties window), and then removing all whitespace.
+
+Then execute the following command:
+```
+C:\Users\Administrator>netsh http add sslcert ipport="0.0.0.0:443" certhash="[thumbprint]" appid="{00000000-0000-0000-0000-000000000000}" certstore=My 
+```
+If you supply ```0.0.0.0``` it will allow the request to come in on any IP address. Replace ```0.0.0.0:443``` with the IP and port you are using if necessary. Replace ```[thumbprint]``` with the actual certificate thumbprint. The appid value is arbitrary and any GUID will do.
 
 ## Verify Certificate Installation
 
-From the Command Prompt, type ```netsh http show sslcert``` to verify that your certificate is installed.  THe output will appear as follows:
+From the Command Prompt, type ```netsh http show sslcert``` to verify that your certificate is installed.  The output will appear as follows:
 ```
 C:\Users\Administrator>netsh http show sslcert
 
@@ -56,7 +64,7 @@ C:\Users\Administrator> netsh http delete urlacl url=https://host.domain.com:443
 
 ## Add the Binding
 
-Now add the binding.  It is generally best to use a specific hostname in the URL rather than ```+``` or ```*```.  
+Now add the binding.  It is generally best to use a specific hostname in the URL rather than ```+```.  
 
 ```
 C:\Users\Administrator> netsh http add urlacl url=https://host.domain.com:443/ user=everyone listen=yes
